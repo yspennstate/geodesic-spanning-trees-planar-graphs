@@ -1,0 +1,879 @@
+\documentclass[11pt]{amsart}
+\raggedbottom
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\br}{\operatorname{br}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Sph}{\mathbb{S}^2}
+
+\title{Geodesic spanning trees of planar graphs and the homesick random walk}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yitzchak.shmalo@gmail.com}
+\date{}
+\subjclass[2020]{05C63, 05C10, 60J10}
+\keywords{branching number, geodesic spanning tree, planar graph, homesick random walk}
+
+\begin{document}
+
+\begin{abstract}
+Let $G$ be an infinite connected planar graph of bounded degree that can be drawn in the plane with
+only finitely many vertices in each bounded region. We show that every geodesic spanning tree
+of $G$ has the same branching number as $G$. Consequently the critical parameter of the homesick
+random walk on $G$ equals the branching number of $G$. Lyons proved the first statement for
+geodesic spanning trees without leaves, and the second for graphs that have such a tree. The
+results apply in particular to every one-ended planar graph of bounded degree. For
+quasi-transitive graphs, such as the tree of flats, the first statement holds without any
+planarity assumption, by the author's earlier result on geodesic spanning trees of Cayley graphs.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $G=(V,E)$ be an infinite, connected, locally finite graph with a distinguished vertex $o$.
+For a vertex $x$ write $|x|$ for the graph distance from $o$ to $x$, and for an edge $e=\{x,y\}$
+put $|e|:=\min\{|x|,|y|\}$. A \emph{cutset} is a set $\Pi\subseteq E$ such that every infinite
+simple path in $G$ starting at $o$ contains an edge of $\Pi$. The \emph{branching number} of $G$ is
+\[
+\br(G):=\sup\Big\{\lambda>0:\ \inf_{\Pi}\sum_{e\in\Pi}\lambda^{-|e|}>0\Big\},
+\]
+the infimum being over all cutsets. The quantity $\inf_\Pi\sum_{e\in\Pi}\lambda^{-|e|}$ decreases
+in $\lambda$, and it is at least $1$ when $\lambda\le1$, so $\br(G)\ge1$. The branching number does
+not depend on the choice of $o$.
+
+For $\lambda>0$ the \emph{homesick random walk} $\mathrm{RW}_\lambda$ is the random walk on the
+network $(G,c)$ with conductances $c(e)=\lambda^{-|e|}$: from $x$ it moves to a neighbour $y$ with
+probability proportional to $\lambda^{-|\{x,y\}|}$. Put
+$\lambda_c(G):=\sup\{\lambda>0:\ \mathrm{RW}_\lambda\text{ is transient}\}$. The Nash-Williams
+criterion \cite{NW} (see \cite[Section~4]{L96}) gives $\lambda_c(G)\le\br(G)$ for every such graph, and Lyons
+\cite{L90} proved that $\lambda_c(T)=\br(T)$ for every locally finite tree $T$.
+
+A spanning tree $T$ of $G$ is \emph{geodesic} (with respect to $o$) if the distance from $o$ to
+each vertex is the same in $T$ as in $G$. Such trees exist: give each vertex $x\neq o$ a parent
+among its neighbours $y$ with $|y|=|x|-1$. For a geodesic spanning tree, $|e|$ has the same
+meaning in $T$ and in $G$, and for every cutset $\Pi$ of $G$ the set $\Pi\cap E(T)$ is a cutset of
+$T$, because a ray of $T$ uses only edges of $T$. Hence $\br(T)\le\br(G)$. For quasi-transitive
+graphs, Cayley graphs among them, equality holds for every geodesic spanning tree
+\cite[Theorem~1.1]{Sh}; that proof rests on the symmetry of the graph and does not reach the
+planar graphs treated here (see Remark~\ref{rem:qt}).
+
+An \emph{embedding} of $G$ in the plane represents vertices by distinct points of $\R^2$ and each
+edge by an arc between its end points, such that two edges meet only in common end points and no
+edge passes through a vertex other than its end points. We call it \emph{locally finite} if every
+compact subset of $\R^2$ meets only finitely many vertices and edges.
+
+Lyons \cite[Theorem~4.1 and Lemma~4.2]{L96} (see also \cite[Theorem~13.31]{LP}) proved the following. Let $G$ be
+an infinite connected planar graph of bounded degree that can be embedded in the plane with only
+finitely many vertices in each bounded region, and suppose $G$ has a geodesic spanning tree $T$
+without leaves. Then $\br(T)=\br(G)$, and $\lambda_c(G)=\br(G)$. R.~Lyons asked (personal
+communication) whether the assumption that the tree has no leaves can be omitted. Our main result
+says that it can.
+
+\begin{theorem}\label{thm:main}
+Let $G$ be an infinite connected graph of bounded degree that can be embedded in the plane with
+only finitely many vertices in each bounded region, and let $o\in V$. Then every geodesic spanning tree $T$ of $G$ satisfies $\br(T)=\br(G)$.
+\end{theorem}
+
+Since a geodesic spanning tree always exists, Rayleigh monotonicity turns this into a statement
+about $G$ alone.
+
+\begin{theorem}\label{thm:rw}
+Let $G$ be an infinite connected graph of bounded degree that can be embedded in the plane with
+only finitely many vertices in each bounded region. Then $\lambda_c(G)=\br(G)$.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rw} from Theorem~\ref{thm:main}]
+We have $\lambda_c(G)\le\br(G)$. Let $\lambda<\br(G)$ and let $T$ be a geodesic spanning tree of
+$G$. By Theorem~\ref{thm:main}, $\lambda<\br(T)$, so $\mathrm{RW}_\lambda$ is transient on $T$ by
+\cite{L90}. The network $(T,c)$ is a subnetwork of $(G,c)$ with the same conductances on the edges
+of $T$, so $\mathrm{RW}_\lambda$ is transient on $G$ by Rayleigh's monotonicity principle
+\cite{LP}. Hence $\lambda_c(G)\ge\br(G)$.
+\end{proof}
+
+A connected, locally finite, one-ended planar graph can be embedded in the plane with only finitely
+many vertices in each bounded region; this is a standard fact, see \cite[Corollary~1.20]{MM}. So the two
+theorems give the following.
+
+\begin{corollary}\label{cor:oneended}
+Let $G$ be an infinite connected one-ended planar graph of bounded degree. Then
+$\br(T)=\br(G)$ for every geodesic spanning tree $T$ of $G$, and $\lambda_c(G)=\br(G)$.
+\end{corollary}
+
+We explain where leaves enter. In Lyons's proof, each vertex $v$ beyond a cutset $\Pi$ of $T$
+contributes its leftmost and rightmost descendants at every level, and the edges at these vertices
+form a cutset of $G$ of comparable cost. When $T$ has no leaves, these extreme descendants lie on
+two rays of $T$ that bound a region containing all descendants of $v$, and a path in $G$ that
+enters this region must cross one of the two rays. When $T$ has leaves, finite branches of $T$
+hang outside these regions, and a path of $G$ can pass from one finite branch to another and
+reach infinity without meeting any extreme ray. We keep Lyons's extreme rays and add, in each region
+between consecutive rays, one cut made of two paths of $T$ joined across a single face of $G$
+(Lemma~\ref{lem:crosscut}). Such a cut has at most two vertices on each level beyond a prescribed
+level $N$, so its cost is as small as we like.
+
+Figures~\ref{fig:leafless}--\ref{fig:crosscut} show the three situations in a finite box of
+$\mathbb{Z}^2$ with $o$ at its centre. In a finite box a vertex is treated as infinite when it has
+a descendant on the boundary of the box, and ``reaching infinity'' means reaching the boundary. Figure~\ref{fig:schematic} shows the
+construction of Lemma~\ref{lem:crosscut} schematically.
+
+\begin{figure}[t]
+\centering
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figs/fig1_leafless.pdf}
+\caption{A geodesic spanning tree without leaves: each vertex off the horizontal axis has its
+parent one step closer to the axis, and each vertex on the axis has its parent one step closer to
+$o$. The cutset $\Pi$ consists of the edges entering level $3$. The squares are the vertices of
+$W$, the dashed lines the paths $[o,v]$, and the thick lines the extreme rays $l_v,r_v$. The
+descendants of each $v\in W$ lie between $l_v$ and $r_v$; this region is shaded for the two
+vertices of $W$ on the horizontal axis, the other ten being one-ended. Removing the ray vertices
+leaves $o$ in a component of $13$ vertices.}
+\label{fig:leafless}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figs/fig2_leak.pdf}
+\caption{A geodesic spanning tree of the same box in which each vertex chooses its parent uniformly
+at random among its neighbours one step closer to $o$. The $63$ open circles are leaves of $T$
+inside the box. With $\Pi$ again at level $3$ ($|W|=4$) the thick lines are the extreme rays. The
+red path goes from $o$ to the boundary without meeting a ray vertex; it runs between finite
+branches of $T$ that lie outside the regions bounded by the extreme rays. So the edges at the ray
+vertices do not form a cutset here.}
+\label{fig:leak}
+\end{minipage}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.44\textwidth]{figs/fig3_crosscut.pdf}
+\caption{The tree of Figure~\ref{fig:leak} with cuts across faces added beyond level $N=5$
+(orange). Each consists of two paths of $T$ from deep vertices down to the two tails bounding a
+face of $Y$, whose end vertices lie on one face of $G$. After the ray vertices and the orange
+vertices are removed, the component of $o$ (the green vertices together with the paths $[o,v]$)
+has $86$ of the $361$ vertices and does not reach the boundary.}
+\label{fig:crosscut}
+\end{figure}
+
+\begin{remark}\label{rem:qt}
+The hypothesis bounds the number of vertices in each bounded region, as in \cite{L96}. The proof
+uses a locally finite embedding, in which each bounded region also meets only finitely many edges:
+there rays of $G$ and of $T$ are closed sets that converge to the point at infinity, and a compact
+arc meets only finitely many edges. Lemma~\ref{lem:reembed} shows that a locally finite graph with
+an embedding of the first kind has one of the second kind, so the two hypotheses define the same
+class of graphs. Embeddings without vertex or edge accumulation points go back to Thomassen
+\cite{Th}. For $2$-connected graphs, Kotecký, Sokal and Swart \cite[Lemma~A.7]{KSS} show that in
+a suitable embedding in the sphere the vertex and the edge accumulation points coincide. Not every planar graph of bounded degree is in this class: a tree of flats, the standard
+Cayley graph of a free product of two copies of $\mathbb{Z}^2$, has no embedding with only finitely
+many vertices in each bounded region \cite[Remark~1.21]{MM}, so Theorems~\ref{thm:main}
+and~\ref{thm:rw} do not apply to it. The tree of flats is a Cayley graph, however, and for
+quasi-transitive graphs the conclusion of Theorem~\ref{thm:main} holds with no planarity
+assumption. Let $G$ be quasi-transitive with growth rate $b=\lim_n|B_n(o)|^{1/n}$, where $B_n(o)$ is the ball
+of radius $n$ about $o$. By \cite[Theorem~1.1]{Sh}, every geodesic spanning tree $T$ of $G$ has
+$\br(T)=b$. On the other hand $\br(G)\le b$: the edges $e$ with $|e|=n$ form a cutset $\Pi_n$ of
+$G$, since an infinite simple path from $o$ must step from distance $n$ to distance $n+1$, and
+$|\Pi_n|\le\Delta\,|B_n(o)|$ with $\Delta$ the maximum degree, so
+$\sum_{e\in\Pi_n}\lambda^{-|e|}\le\Delta\,|B_n(o)|\,\lambda^{-n}\to0$ for every $\lambda>b$.
+Together with $\br(T)\le\br(G)$ this gives $\br(T)=\br(G)=b$. The conclusion of
+Theorem~\ref{thm:rw}, $\lambda_c(G)=b$, is due to Lyons \cite{L95} for Cayley graphs and is stated
+by Liu and Xiang \cite[Section~1]{LX} for quasi-transitive graphs.
+\end{remark}
+
+\section{Planar preliminaries}
+
+We write $\Sph=\R^2\cup\{\infty\}$, and we fix the counterclockwise orientation of $\R^2$. We use
+three standard facts; see \cite{Mo,MT}.
+
+\begin{enumerate}[label=(F\arabic*)]
+\item (Jordan--Schoenflies.) A simple closed curve $J\subset\Sph$ separates $\Sph$ into two open
+discs, each with boundary $J$, and there is a homeomorphism of $\Sph$ taking $J$ to a great
+circle. Every arc in $\Sph$ is the image of an arc of a great circle under a homeomorphism of
+$\Sph$.
+\item (Finite plane graphs.) A finite graph $H$ embedded in $\Sph$ is carried by a homeomorphism of
+$\Sph$ onto a polygonal embedding. Consequently each vertex $x$ has a cyclic order of the edges at
+$x$ (its \emph{rotation}, read counterclockwise), and the \emph{corners} at $x$ are the angular
+sectors between consecutive edges. If $H$ is connected, the components of $\Sph\setminus H$ (the
+\emph{faces}) are open discs whose boundaries are unions of vertices and edges of $H$; each corner
+of $H$ lies in exactly one face, and a face whose closure contains a vertex $x$ contains a corner
+at $x$; and Euler's formula $|V(H)|-|E(H)|+\#\text{faces}=2$ holds. If $C$ is a cycle of $H$ and
+$x\in C$, the two edges of $C$ at $x$ split the corners at $x$ into two classes, which lie in the
+two sides of $C$.
+\item (Jordan curves in the plane.) If $J\subset\R^2$ is a simple closed curve, then
+$\R^2\setminus J$ has one bounded component $D$ and one unbounded component, every point of $J$ lies
+in the closure of both, and the winding number of $J$ about a point $p\notin J$ is $\pm1$ for
+$p\in D$ and $0$ otherwise.
+\end{enumerate}
+
+\begin{lemma}\label{lem:reembed}
+Let $G$ be an infinite connected locally finite graph with an embedding $\varphi$ in the plane such
+that every bounded subset of $\R^2$ contains only finitely many vertices. Then $G$ has a locally
+finite embedding $\psi$.
+\end{lemma}
+
+The edges of $\varphi$ may accumulate. For example, infinitely many edges whose end points tend to
+infinity can pass arbitrarily close to one vertex. Embeddings without vertex or edge accumulation points go back to Thomassen \cite{Th}; we include a
+direct proof. A homeomorphism of the plane cannot remove such an accumulation, so we draw $G$ again, one finite piece at a time. From $\varphi$ we keep only one
+cyclic order at each stage.
+
+\begin{proof}
+Fix $o\in V$ and put $U_k:=\{x:|x|\le k\}$. Since $U_k$ is finite and $G$ is locally finite,
+$G-U_k$ has finitely many components, each containing a neighbour of $U_k$. Let $V_k$ consist of
+$U_k$ and the vertices of the finite components of $G-U_k$, let $G_k:=G[V_k]$ be the induced
+subgraph, and let $\partial_k$ be the set of edges with exactly one end in $V_k$.
+
+\begin{enumerate}[label=(\roman*)]
+\item $V_k$ is finite and $G_k$ is connected, since each finite component of $G-U_k$ is joined to
+$U_k$ by an edge.
+\item $V_k\subseteq V_{k+1}$ and $\bigcup_kV_k=V$. Indeed, let $x$ lie in a finite component $C$ of
+$G-U_k$ with $|x|>k+1$. The component of $G-U_{k+1}$ containing $x$ lies in $C$, so it is finite,
+and $x\in V_{k+1}$.
+\item The components of $G-V_k$ are the infinite components of $G-U_k$. Let $xy\in\partial_k$ with
+$x\in V_k$. A vertex of a finite component of $G-U_k$ has all its neighbours in that component or
+in $U_k$, so $x\in U_k$. Hence $|x|=k$, $|y|=k+1$ and $y\in V_{k+1}$.
+\item Put $E_k:=E(G_{k+1})\setminus E(G_k)$ for $k\ge0$. Every edge of $G$ lies in $G_0$ or in
+exactly one set $E_k$, and $\partial_k\subseteq E_k$ by (iii).
+\end{enumerate}
+
+\emph{The order $\sigma_k$.} Let $\Omega_k$ be the unbounded face of the finite plane graph
+$\varphi(G_k)$. Let $C$ be a component of $G-V_k$. The set $\varphi(C)$ is connected and disjoint
+from $\varphi(G_k)$, and it is unbounded, because $C$ has infinitely many vertices and a bounded set
+contains only finitely many. So $\varphi(C)\subseteq\Omega_k$. Let $e=xy\in\partial_k$ with
+$x\in V_k$. The set $\varphi(e)\setminus\{\varphi(x)\}$ is connected, misses $\varphi(G_k)$ and
+contains $\varphi(y)\in\Omega_k$, so it lies in $\Omega_k$. As $G_k$ is induced, every edge not in
+$G_k$ has an end outside $V_k$, and we conclude that $\varphi(G)\setminus\varphi(G_k)$ lies in
+$\Omega_k$. In particular the bounded faces of $\varphi(G_k)$ contain no point of $\varphi(G)$.
+
+Call a closed disc $\Delta\subset\R^2$ \emph{thin for $G_k$} if it contains $\varphi(G_k)$ in its
+interior and meets $\varphi(G_k\cup\partial_k)$ only in $\varphi(G_k)$ and in one proper initial
+segment of each edge of $\partial_k$, which crosses $\partial\Delta$ once. After (F2) is applied to
+the finite plane graph $\varphi(G_k\cup\partial_k)$, so that the edges of $\partial_k$ are polygonal as
+well, a thin regular
+neighbourhood of $\varphi(G_k)$ together with the bounded faces of $\varphi(G_k)$ is such a disc
+\cite{Mo}. Here we use that these faces contain no point of $\varphi(G)$. Let $\sigma_k$ be the
+cyclic order in which $\partial\Delta$, traversed counterclockwise, meets the edges of $\partial_k$.
+
+We use one fact about a closed annulus $A\subset\Sph$. Let finitely many pairwise disjoint arcs in
+$A$ each join the two boundary circles of $A$ and meet them only at their end points. Orient both
+circles so that a fixed component of $\Sph\setminus A$ lies on the left of each. Then the arcs meet
+the two circles in the same cyclic order: they cut $A$ into closed discs, each bounded by two
+consecutive arcs and an arc of each circle. Consequently $\sigma_k$ does not depend on $\Delta$. For a
+second thin disc $\Delta'$, choose a thin disc $\Delta''$ in the interiors of both, and apply the
+fact to the annuli $\Delta\setminus\mathrm{int}\,\Delta''$ and $\Delta'\setminus\mathrm{int}\,
+\Delta''$, which the edges of $\partial_k$ cross. An orientation preserving homeomorphism of the
+plane does not change $\sigma_k$ either.
+
+\emph{The finite piece of stage $k$.} Let $\Gamma_k$ be the finite plane graph formed by
+$\varphi(G_{k+1})$ and, for each $e\in\partial_{k+1}$, the arc of $\varphi(e)$ from its end in
+$V_{k+1}$ to a point $t_e$ in its interior. By (F2) we may assume that $\Gamma_k$ is polygonal, the
+homeomorphism being orientation preserving and keeping the unbounded face unbounded. By the
+previous paragraph, with $k+1$ in place of $k$, these arcs lie in $\Omega_{k+1}$ apart from their
+first points. So the unbounded face of $\Gamma_k$ is $\Omega_{k+1}$ without these arcs, and each
+$t_e$ lies on its boundary. Add a vertex $s_k$ in that face and join it to the points $t_e$ by
+disjoint polygonal arcs inside the face. In the resulting finite plane graph $\Gamma_k^+$ each edge
+$e\in\partial_{k+1}$ is drawn as an arc from its end in $V_{k+1}$ to $s_k$.
+
+Let $\Delta_s\subset\Sph$ be a small closed disc around $s_k$ that meets $\Gamma_k^+$ only in a
+radius of each of these arcs, and let $\Delta$ be a disc that is thin for $G_k$ in $\Gamma_k^+$, that
+is, it meets $\Gamma_k^+$ only in $\varphi(G_k)$ and in one initial segment of each edge of
+$\partial_k$. Such a $\Delta$ exists as above, and $\partial\Delta$ meets $\partial_k$ in the order
+$\sigma_k$, since near $\varphi(G_k)$ the graph $\Gamma_k^+$ is the image of $\varphi$ under an
+orientation preserving homeomorphism. The closed annulus $A_k:=\Sph\setminus(\mathrm{int}\,\Delta\cup
+\mathrm{int}\,\Delta_s)$ carries a drawing of the vertices of $V_{k+1}\setminus V_k$, of the edges of
+$E_k$, those of $\partial_k$ cut at $\partial\Delta$, and of the edges of $\partial_{k+1}$, cut at
+$\partial\Delta_s$. Orient $\partial\Delta$ and $\partial\Delta_s$ so that $\Delta$ lies on the left
+of each. Let $\Delta_+$ be a disc
+that is thin for $G_{k+1}$ in $\Gamma_k^+$ and misses $\Delta_s$. Its boundary meets $\partial_{k+1}$
+in the order $\sigma_{k+1}$. The edges of $\partial_{k+1}$ cross the annulus
+$\Sph\setminus(\mathrm{int}\,\Delta_+\cup\mathrm{int}\,\Delta_s)$, so by the fact on annuli
+$\partial\Delta_s$ also meets them in the order $\sigma_{k+1}$. Map $A_k$ onto $\{z\in\R^2:k+1\le
+|z|\le k+2\}$ by an orientation preserving homeomorphism taking $\partial\Delta$ to the inner circle.
+Read counterclockwise, the inner circle meets $\partial_k$ in the order $\sigma_k$ and the outer one
+meets $\partial_{k+1}$ in the order $\sigma_{k+1}$. For stage $-1$ we use $\Gamma_{-1}^+$, built in
+the same way from $\varphi(G_0)$ and initial arcs of the edges of $\partial_0$, omit $\Delta$, and map
+the closed disc $\Sph\setminus\mathrm{int}\,\Delta_s$ onto $\{|z|\le1\}$. Its boundary circle meets
+$\partial_0$ in the order $\sigma_0$.
+
+\emph{Gluing.} On the circle $|z|=k+1$ the edges of $\partial_k$ end twice, once from stage $k-1$
+and once from stage $k$, both times in the cyclic order $\sigma_k$. So there is an orientation
+preserving homeomorphism $f$ of this circle that carries the end point of each edge from stage $k$
+to its end point from stage $k-1$. Since $f$ is isotopic to the identity, it extends to a
+homeomorphism $F$ of the annulus $\{k+1\le|z|\le k+2\}$ that is the identity on the outer circle.
+Replacing the map of stage $k$ by its composition with $F$, for $k=0,1,2,\dots$ in turn, makes the
+end points agree. Each edge of $\partial_k$ is now
+the union of two arcs meeting in one point of the circle $|z|=k+1$, which is an arc. Every other edge
+lies in a single piece. The union of the pieces is an injective continuous map $\psi$ of $G$ into
+$\R^2$. It sends the vertices of $V_{k+1}\setminus V_k$ into $\{k+1<|z|<k+2\}$, and the disc
+$\{|z|\le k+1\}$ meets only the vertices of $V_k$ and the edges of $G_k$ and of $\partial_k$, which
+are finitely many. So $\psi$ is proper, hence an embedding, and it is locally finite.
+\end{proof}
+
+The quantities $|x|$, cutsets, $\br$ and geodesic spanning trees do not depend on the embedding.
+By Lemma~\ref{lem:reembed} we may therefore assume, in proving Theorem~\ref{thm:main}, that the
+embedding of $G$ is locally finite.
+
+Now let $G$ be embedded locally finitely. Each vertex $x$ has a closed disc neighbourhood $B_x$
+that meets $G$ only in initial segments of the edges at $x$, each an arc from $x$ to $\partial B_x$:
+apply (F2) to the finite graph formed by the edges at $x$, and shrink using local finiteness. So
+(F2) gives each vertex of $G$ a rotation and corners. A \emph{face of $G$} is a component of
+$\R^2\setminus G$; here $G$ denotes the union of all vertices and edges, which is closed by local
+finiteness.
+
+Let $P=(\dots,y_{-1},y_0,y_1,\dots)$ be a two-way infinite path in $G$ (a \emph{line}), oriented
+by increasing index. For a vertex $y=y_i$ the edges at $y$ met when turning counterclockwise from
+$yy_{i-1}$ to $yy_{i+1}$ are \emph{on the right of $P$ at $y$}; those met when turning
+counterclockwise from $yy_{i+1}$ to $yy_{i-1}$ are \emph{on the left}. The same words are used for a
+one-way infinite path $P=(y_0,y_1,\dots)$ at its vertices $y_i$, $i\ge1$.
+
+\begin{lemma}\label{lem:sides}
+\textup{(a)} Let $P$ be an oriented line in $G$. There is an orientation preserving homeomorphism
+$h$ of $\Sph$ with $h(\infty)=\infty$ and $h(P)=\R\times\{0\}$, traversed left to right. Hence
+$\R^2\setminus P$ has exactly two components, $\mathrm{Left}(P):=h^{-1}(\{x_2>0\})$ and
+$\mathrm{Right}(P):=h^{-1}(\{x_2<0\})$, and at every vertex $y$ of $P$ each edge on the left
+(right) of $P$ at $y$ has its points near $y$ in $\mathrm{Left}(P)$ (in $\mathrm{Right}(P)$).
+
+\textup{(b)} Let $P=(y_0,y_1,\dots)$ be a one-way infinite path in $G$. There is an orientation
+preserving homeomorphism $h$ of $\R^2$ with $h(P)=[0,\infty)\times\{0\}$ and $h(y_0)=0$, and at
+every vertex $y_i$, $i\ge1$, the points near $y_i$ of an edge on the left (right) of $P$ at $y_i$
+are mapped into the upper (lower) half plane.
+\end{lemma}
+
+\begin{proof}
+By local finiteness, $P$ leaves every compact set, so $P\cup\{\infty\}$ is a simple closed curve in
+case (a) and an arc in case (b). Apply (F1), compose with a reflection if needed so that $h$ preserves
+orientation, and in case (b) with a M\"obius map fixing $\infty$ so that the arc becomes
+$[0,\infty]$. An orientation preserving homeomorphism preserves the cyclic order of three arcs
+leaving a point, so an edge met when turning counterclockwise from the incoming edge to the
+outgoing edge of $P$ at $y$ is carried, near $h(y)$, into the half plane below the oriented line
+$h(P)$; this is the last assertion in both cases.
+\end{proof}
+
+\section{Extreme rays and the frame of a cutset}
+
+From now on $G$ and $o$ are as in Theorem~\ref{thm:main}, $c$ is the maximum degree, and $T$ is a
+geodesic spanning tree. For $x\neq o$ let $p(x)$ be the parent of $x$, and let $T^x$ be the subtree
+of descendants of $x$. Call $x$ \emph{infinite} if $T^x$ is infinite. By K\"onig's lemma an infinite
+vertex has an infinite child. For vertices $x,y$ with $x$ an ancestor of $y$ we write $[x,y]$ for
+the path of $T$ from $x$ to $y$; it contains exactly one vertex at each level between $|x|$ and
+$|y|$, since $T$ is geodesic.
+
+Fix a finite cutset $\Pi$ of $T$ such that each $e\in\Pi$ is the first edge of $\Pi$ met by some
+ray of $T$ from $o$. Every cutset of $T$ contains such a cutset: by compactness of the space of rays
+it contains a finite cutset, and the edges of that cutset which are first edges on some ray still
+form a cutset. Let $W$ be the set of end points of edges of $\Pi$ farther from $o$. Then $W$ is
+finite and nonempty, every $v\in W$ is infinite with $|v|\ge1$, and no element of $W$ is a
+descendant of another.
+
+\subsection{Extreme rays}
+For $v\in W$ define rays $l_v=(v=l_0,l_1,\dots)$ and $r_v=(v=r_0,r_1,\dots)$ of $T$ as follows:
+$r_{k+1}$ is the first infinite child of $r_k$ met when turning counterclockwise from the edge
+$r_kp(r_k)$, and $l_{k+1}$ is the first infinite child of $l_k$ met when turning clockwise from
+$l_kp(l_k)$. If $l_v=r_v$ we call $v$ \emph{one-ended}; then every vertex of $l_v$ has exactly one
+infinite child, so $T^v$ has a single ray. Otherwise $v$ is \emph{two-ended}; let $b_v$ be the last
+common vertex of $l_v$ and $r_v$. Every vertex of $[v,b_v]$ other than $b_v$ has exactly one infinite
+child, for if it had two, its first infinite children in the clockwise and counterclockwise orders
+would differ. The \emph{tails} of a two-ended $v$ are the subpaths of $l_v$ and of $r_v$ after
+$b_v$; a one-ended $v$ has one tail, $l_v$ after $v$. For one-ended $v$ put $b_v:=v$.
+
+For two-ended $v$ let $\lambda_v$ be the line formed by the two tails and $b_v$, oriented from the
+tail in $l_v$ to the tail in $r_v$.
+
+\begin{lemma}\label{lem:rightfinite}
+Let $v\in W$ be two-ended, let $y$ be a vertex of $\lambda_v$, and let $z$ be a child of $y$ such
+that the edge $yz$ is on the right of $\lambda_v$ at $y$ and not in $\lambda_v$. Then $z$ is finite.
+\end{lemma}
+
+\begin{proof}
+If $y$ is in the tail of $r_v$, its predecessor on $\lambda_v$ is $p(y)$ and its successor is the
+next vertex $s$ of $r_v$. The edges on the right at $y$ are those met turning counterclockwise from
+$yp(y)$ to $ys$. As $s$ is the first infinite child met in this direction, the children in between
+are finite. If $y$ is in the tail of $l_v$, its predecessor is the next vertex $s$ of $l_v$ and its
+successor is $p(y)$; the edges on the right are those met turning counterclockwise from $ys$ to
+$yp(y)$, that is, clockwise from $yp(y)$ to $ys$, and $s$ is the first infinite child in that
+direction. Finally let $y=b_v$, with successors $s_l$ in $l_v$ and $s_r$ in $r_v$. Turning
+counterclockwise from $yp(y)$ we meet finite children, then $s_r$, then possibly further children,
+then $s_l$, which is the last infinite child, then finite children, and then $yp(y)$ again. The edges
+on the right at $y$ are those from $ys_l$ counterclockwise to $ys_r$; besides $yp(y)$ they lead to
+finite children.
+\end{proof}
+
+\subsection{The frame}
+Put
+\[
+Y:=\bigcup_{v\in W}\big([o,v]\cup l_v\cup r_v\big),\qquad
+Z:=\bigcup_{v\in W}[o,b_v].
+\]
+Then $Y$ is a subtree of $T$, $Z$ is a finite subtree, and $Y$ is $Z$ together with the tails, each
+tail being attached to $Z$ at $b_v$ and the tails being pairwise disjoint. Let $m\ge1$ be the number
+of tails and $N_0:=\max\{|x|:x\in Z\}$. The vertices of $l_v\cup r_v$, $v\in W$, are called
+\emph{ray vertices}. Every vertex of $Y$ that is not a ray vertex lies on some $[o,v]$ with $v\in W$,
+and is not a descendant of any element of $W$. The components of $\R^2\setminus Y$ are the
+\emph{faces of $Y$}.
+
+\begin{lemma}\label{lem:faces}
+\textup{(a)} $Y$ has exactly $m$ faces. If $m=1$, then $Y$ is a one-way infinite path starting at
+$o$, and $\R^2\setminus Y$ is its only face.
+
+\textup{(b)} Let $m\ge2$ and let $Q$ be a face of $Y$. There are two distinct tails $\tau^-,\tau^+$
+such that, with $\lambda_Q$ the line in $Y$ formed by $\tau^-$, $\tau^+$ and the path of $Z$
+between their attachment points, $Q$ lies in a component $H_Q$ of $\R^2\setminus\lambda_Q$ with
+$H_Q\cap Y=:F_Q\subseteq Z$ and $Q=H_Q\setminus F_Q$. We name the two tails so that
+$H_Q=\mathrm{Left}(\lambda_Q)$ when $\lambda_Q$ is oriented from $\tau^-$ to $\tau^+$.
+
+\textup{(c)} Let $v$ be two-ended. Then $\mathrm{Left}(\lambda_v)$ is a face of $Y$ (the
+\emph{sector} of $v$), and every other face of $Y$ lies in $\mathrm{Right}(\lambda_v)$.
+
+\textup{(d)} The boundary of a face $Q$ consists of vertices and edges of $Y$. If $m\ge2$, its
+vertices lie in $\lambda_Q\cup F_Q$. The boundary of a sector consists of ray vertices and edges
+between them.
+\end{lemma}
+
+\begin{proof}
+Each tail is a one-way infinite path that leaves every compact set, so together with $\infty$ it is
+an arc from its attachment point to $\infty$. Thus $Y^*:=Y\cup\{\infty\}$ is a finite connected graph
+embedded in $\Sph$: its vertices are those of $Z$ and $\infty$, and its edges are those of $Z$ and
+the $m$ tails, each read as one edge ending at $\infty$. It has $|V(Z)|+1$ vertices and $|V(Z)|-1+m$
+edges, so by Euler's formula it has $m$ faces, and the faces of $Y^*$ are the faces of $Y$.
+
+Every face $Q$ has $\infty$ in its closure. Otherwise $\partial Q$ lies in a finite subtree $Z'$
+of $Y$, so $Q$ is open and closed in $\Sph\setminus Z'$, which is connected because a finite tree does
+not separate the sphere. Then $Q=\Sph\setminus Z'$ would contain the tails. By (F2) every face therefore
+contains a corner of $Y^*$ at $\infty$. There are $m$ such corners, each in exactly one face, and $m$
+faces, so each face contains exactly one corner at $\infty$.
+
+If $m=1$, then $W=\{v\}$ with $v$ one-ended, and $Y=[o,v]\cup l_v$ is a one-way infinite path from $o$;
+this is (a). Let $m\ge2$, and let the corner at $\infty$ of $Q$ lie between the tails $\tau^-$ and
+$\tau^+$, which are consecutive in the rotation at $\infty$. The cycle $\lambda_Q\cup\{\infty\}$ of
+$Y^*$ splits the corners at $\infty$ into the single corner of $Q$ on one side, called $H_Q$, and all
+the other corners on the other side. A tail other than $\tau^\pm$ cannot meet $H_Q$, since its germ
+at $\infty$ would split the corner of $Q$; so $F_Q:=H_Q\cap Y$ lies in $Z$. A face of $Y$ inside $H_Q$
+has its corner at $\infty$ inside $H_Q$, so it is $Q$. Since $H_Q\setminus F_Q$ is a union of faces of
+$Y$, it equals $Q$. This proves (b), and the first two sentences of (d).
+
+For (c), the part of $Y$ off $\lambda_v$ is connected and contains $o$, and it meets $\lambda_v$ only
+at $b_v$, through the edge $b_vp(b_v)$. That edge is on the right of $\lambda_v$ at $b_v$ (see the
+proof of Lemma~\ref{lem:rightfinite}), so by Lemma~\ref{lem:sides}(a) all of $Y\setminus\lambda_v$ lies
+in $\mathrm{Right}(\lambda_v)$. Hence $\mathrm{Left}(\lambda_v)$ is a connected open set disjoint from
+$Y$ with boundary in $Y$, so it is a face, and every other face is contained in
+$\mathrm{Right}(\lambda_v)$. Its boundary lies in $\lambda_v$, which consists of ray vertices and
+edges between them.
+\end{proof}
+
+For a vertex $u\in V\setminus Y$ let $\rho(u)$ be the first vertex of $Y$ on the path of $T$ from
+$u$ to $o$, and let $\kappa(u)$ be the vertex preceding $\rho(u)$ on that path. Thus
+$\kappa(u)\notin Y$ is a child of $\rho(u)$, and $u\in T^{\kappa(u)}$.
+
+\begin{lemma}\label{lem:shallow}
+Let $Q$ be a face of $Y$ that is not a sector, and let $u$ be a vertex in $Q$. Then the path of $T$
+from $u$ to $\kappa(u)$, and the edge $\kappa(u)\rho(u)$ without the point $\rho(u)$, lie in $Q$;
+$\rho(u)\in\partial Q$; and $\kappa(u)$ is finite. Consequently, for every $n$ only finitely many
+vertices $u$ in $Q$ satisfy $|\rho(u)|\le n$.
+\end{lemma}
+
+\begin{proof}
+The path from $u$ to $\kappa(u)$, together with the edge $\kappa(u)\rho(u)$ minus its end point
+$\rho(u)$, is connected and disjoint from $Y$ (edges meet $Y$ only at end points or along edges of
+$Y$), and it contains $u\in Q$. So it lies in $Q$, and $\rho(u)\in\partial Q$. Write $y=\rho(u)$ and
+$z=\kappa(u)$. Suppose $z$ were infinite. Then a ray of $T$ from $o$ through $y$ and $z$ meets $\Pi$;
+let $w\in W$ be the outer end point of the first edge of $\Pi$ on it. If $|w|\ge|z|$, then $z$ lies on
+$[o,w]\subseteq Y$, which is false. So $w$ is an ancestor of $y$ or $w=y$, and $y$ is a ray vertex
+of $w$ or lies on $[w,b_w]$. If $w$ is one-ended, $T^w$ has a single ray, which lies in $Y$, so the
+infinite child $z$ of $y$ would be on it. If $y\in[w,b_w]$ and $y\neq b_w$, the only infinite child
+of $y$ lies in $Y$. In the remaining case $w$ is two-ended and $y\in\lambda_w$. Then $Q$ lies in
+$\mathrm{Right}(\lambda_w)$ by Lemma~\ref{lem:faces}(c), and the edge $yz$ has points near $y$ in
+$Q$, so by Lemma~\ref{lem:sides}(a) it is on the right of $\lambda_w$ at $y$, and $z$ is finite by
+Lemma~\ref{lem:rightfinite}. Each case contradicts the assumption on $z$. The last assertion holds
+because there are finitely many vertices of $Y$ of level at most $n$, each has at most $c$ children,
+and each finite child carries finitely many descendants.
+\end{proof}
+
+\section{Cuts across a face}
+
+Fix a face $Q$ of $Y$ that is not a sector and an integer $N>N_0$. A vertex $u$ in $Q$ is
+\emph{deep} if $|\rho(u)|\ge N$. Then $\rho(u)$ is a vertex of $\partial Q$ of level at least $N$,
+hence a ray vertex, and by Lemma~\ref{lem:faces}(d) it lies on $\tau^-$ or $\tau^+$ when $m\ge2$.
+We attach labels $\mathsf L,\mathsf R$ as follows.
+
+\emph{Case $m\ge2$.} A deep vertex $u$ gets $\mathsf L$ if $\rho(u)\in\tau^-$ and $\mathsf R$ if
+$\rho(u)\in\tau^+$. A vertex of $\tau^-$ (of $\tau^+$) of level at least $N$ gets $\mathsf L$
+(resp.\ $\mathsf R$).
+
+\emph{Case $m=1$.} Orient the path $Y$ away from $o$. A deep vertex $u$ gets $\mathsf L$ if the edge
+$\kappa(u)\rho(u)$ is on the left of $Y$ at $\rho(u)$, and $\mathsf R$ otherwise.
+
+Let $e$ be an edge whose interior lies in $Q$, and let $x$ be an end point of $e$ that is a deep
+vertex of $Q$ or a vertex of $Y$ of level at least $N$. The label $\ell(e,x)$ is the label of $x$,
+except when $m=1$ and $x\in Y$, in which case $\ell(e,x)$ is $\mathsf L$ if $e$ is on the left of $Y$
+at $x$ and $\mathsf R$ otherwise. If both end points of $e$ are of this kind and
+$\ell(e,x)\neq\ell(e,x')$ for its two end points $x,x'$, then $e$ is \emph{mixed}.
+
+\begin{lemma}\label{lem:labels}
+Let $u$ be a deep vertex of $Q$, and let $\alpha(u)$ be the path of $T$ from $u$ to $\rho(u)$. Then
+the vertices of $\alpha(u)$ other than $\rho(u)$ are deep, have the label of $u$, and have
+pairwise different levels, all larger than $N$. If $e=\{x,x'\}$ is an edge of $\alpha(u)$ or the
+edge $\kappa(u)\rho(u)$, then $e$ is not mixed.
+\end{lemma}
+
+\begin{proof}
+Every vertex $u'$ of $\alpha(u)$ other than $\rho(u)$ has $\rho(u')=\rho(u)$ and
+$\kappa(u')=\kappa(u)$, so it is deep with the label of $u$; its level exceeds
+$|\rho(u)|\ge N$, and levels strictly decrease along a path of $T$ towards $o$. For the edge
+$\kappa(u)\rho(u)$ the label at $\rho(u)$ is, by definition, the label of $u$ in both cases.
+\end{proof}
+
+\begin{lemma}\label{lem:crosscut}
+There are ray vertices $z^-,z^+$ of level at least $N$ and a set $X\subseteq\overline{Q}$ with the
+following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $z^-\neq z^+$, then $X$ is an arc from $z^-$ to $z^+$; if $z^-=z^+$ (possible only when
+$m=1$), then $X$ is a simple closed curve through $z^-$. In both cases
+$X\setminus\{z^-,z^+\}\subseteq Q$.
+\item If $m\ge2$, then $z^-\in\tau^-$ and $z^+\in\tau^+$. If $m=1$, then near $z^-$ the set $X$
+lies on the left of $Y$, and near $z^+$ on the right, in the sense that their images under the
+map $h$ of Lemma~\ref{lem:sides}\textup{(b)} for $P=Y$ lie in the upper, respectively lower, half
+plane.
+\item The set $V(X)$ of vertices of $G$ on $X$ other than $z^\pm$ consists of deep vertices of $Q$,
+at most two on each level, all of level larger than $N$.
+\item Every point of $X\cap G$ that is not a vertex lies on an edge of $G$ having an end point in
+$V(X)\cup\{z^-,z^+\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.62\textwidth]{figs/fig4_schematic.pdf}
+\caption{The construction of Lemma~\ref{lem:crosscut} in the case $m\ge2$, drawn schematically.
+Finite branches of $T$ hang into the face $Q$ from the tails $\tau^-$ and $\tau^+$; beyond level
+$N$ their vertices carry the label $\mathsf L$ or $\mathsf R$ of the tail they hang from. The arc
+$\gamma$ joins the two tails inside $Q$ beyond the compact set $K$. Here it meets a mixed edge, and
+$X$ (orange) is that edge together with the paths of $T$ from its end points to $z^-\in\tau^-$
+and $z^+\in\tau^+$. With the path of $Y$ from $z^-$ to $z^+$ it bounds the region $D$ of
+Lemma~\ref{lem:separate}.}
+\label{fig:schematic}
+\end{figure}
+
+\begin{proof}
+Let $K$ be the union of the following finitely many vertices and of all edges at them: the vertices
+of $Z$, the vertices of $Y$ of level less than $N$, and the vertices $u$ in $Q$ with $|\rho(u)|<N$
+(finitely many by Lemma~\ref{lem:shallow}). Then $K$ is compact.
+
+\emph{The arc $\gamma$.} Let $m\ge2$, and let $h$ be the homeomorphism of
+Lemma~\ref{lem:sides}(a) for $P=\lambda_Q$, oriented from $\tau^-$ to $\tau^+$. By the naming of
+the tails in Lemma~\ref{lem:faces}(b), $h(H_Q)$ is the upper half plane. As $h(K\cap\overline{H_Q})$ is compact, it lies in $[-s,s]\times[0,s]$ for some $s$.
+The vertices of $\tau^\pm$ are mapped to points of the real axis that are unbounded to the left and
+to the right respectively, so we may pick vertices $z_0\in\tau^-$ and $z_1\in\tau^+$ with
+$h(z_0)=(-s_0,0)$ and $h(z_1)=(s_1,0)$, where $s_0,s_1>s$. Let $\gamma:[0,1]\to\overline{H_Q}$ be
+$h^{-1}$ of the polygonal path through $(-s_0,0)$, $(-s_0,2s)$, $(s_1,2s)$, $(s_1,0)$. If $m=1$,
+let $h$ be as in Lemma~\ref{lem:sides}(b) for $P=Y$, choose $s$ with $h(K)$ inside the disc of radius
+$s$, pick a ray vertex $z_0$ with $|h(z_0)|>s$, put $z_1:=z_0$, and let
+$\gamma(t):=h^{-1}(|h(z_0)|e^{2\pi it})$. In both cases $\gamma(0)=z_0$, $\gamma(1)=z_1$, and
+$\gamma((0,1))\subseteq Q\setminus K$, because $F_Q\subseteq Z\subseteq K$ when $m\ge2$.
+
+\emph{Labels along $\gamma$.} Let $q=\gamma(t)$ with $0<t<1$ be a point of $G$. Since $q\notin K$,
+either $q$ is a vertex in $Q$ not in $K$, hence deep; or $q$ is an interior point of an edge $e$ not
+in $K$. In the second case the interior of $e$ is connected, disjoint from $Y$ and meets $Q$, so it
+lies in $Q$; the end points of $e$ lie in $\overline Q$ and not in $K$, so each is a deep vertex of
+$Q$ or a vertex of $Y$ of level at least $N$, and when $m\ge2$ the latter lies on $\tau^\pm$ by
+Lemma~\ref{lem:faces}(d). So $\ell(e,\cdot)$ is defined at both end points of $e$.
+
+\emph{First case: $\gamma$ meets a mixed edge} $e=\{a,b\}$, with $\ell(e,a)=\mathsf L$ and
+$\ell(e,b)=\mathsf R$. For $x\in\{a,b\}$ let $\alpha_x:=\alpha(x)$ if $x\in Q$ and
+$\alpha_x:=\{x\}$ if $x\in Y$, and let $z^-$, $z^+$ be the end points of $\alpha_a$, $\alpha_b$ in
+$Y$. Put $X:=\alpha_a\cup e\cup\alpha_b$.
+
+\emph{Second case: $\gamma$ meets no mixed edge.} Let $A:=\gamma^{-1}(G)$, a closed subset of
+$[0,1]$ containing $0$ and $1$. Define $\ell$ on $A$ by $\ell(0)=\mathsf L$, $\ell(1)=\mathsf R$,
+$\ell(t)$ the label of $\gamma(t)$ if it is a vertex, and $\ell(t)$ the common label of the end points
+of $e$ if $\gamma(t)$ is an interior point of the edge $e$. Then $\ell$ is locally constant on $A$:
+near an interior point of an edge, $G$ consists of that edge; near a vertex $u$ in $Q$, the disc $B_u$
+meets only edges at $u$, all of which carry the label of $u$; and near $t=0$ the points of
+$\gamma$ lie in $Q\cap B_{z_0}$, where $G$ consists of edges at $z_0$ whose label at $z_0$ is
+$\mathsf L$. This holds when $m\ge2$ because $z_0\in\tau^-$, and when $m=1$ because $h\circ\gamma$
+starts into the upper half plane and Lemma~\ref{lem:sides}(b) applies. The same argument works
+near $t=1$. Hence $A_{\mathsf L}:=\ell^{-1}(\mathsf L)$ is closed. Let $t_*:=\max A_{\mathsf L}<1$ and
+$t':=\inf(A\cap(t_*,1])$. If $t'=t_*$, then $t_*$ would be a limit of points of the closed set
+$\ell^{-1}(\mathsf R)$; hence $t'>t_*$, $t'\in A$ and $\ell(t')=\mathsf R$. The arc
+$\gamma((t_*,t'))$ misses $G$, so it lies in one face of $G$, which is contained in $Q$.
+
+Put $q_*=\gamma(t_*)$. If $t_*=0$ let $\alpha_*:=\{z_0\}$. If $q_*$ is a vertex $u$, let
+$\alpha_*:=\alpha(u)$. If $q_*$ is an interior point of an edge $e$, let $a$ be the end point of $e$
+nearer to $o$ if $e\in E(T)$, and either end point otherwise. Let $\alpha_*$ be the part of $e$ from
+$q_*$ to $a$, followed by $\alpha(a)$ if $a\in Q$. In every case $\alpha_*$ is an arc from $q_*$ to a
+ray vertex $z^-$, and it does not use $e$ twice, since the path of $T$ from $a$ to $o$ does not
+contain $e$. Define $\alpha'$ and $z^+$ in the same way from $\gamma(t')$. Put
+$X:=\alpha_*\cup\gamma([t_*,t'])\cup\alpha'$.
+
+\emph{Verification.} In both cases, every vertex of $Q$ on $X$ lies on some $\alpha(x)$, where $x$
+carries the label $\mathsf L$ on the $z^-$ side and $\mathsf R$ on the $z^+$ side
+(Lemma~\ref{lem:labels}). A vertex in $Q$ on both sides would have both labels, and a vertex of
+$Y$ on both sides is $z^-=z^+$. When $m\ge2$ this cannot occur, because $z^-\in\tau^-$ and
+$z^+\in\tau^+$ are disjoint tails. Two pieces of edges on opposite sides lie on distinct edges:
+otherwise that edge would have an end point on each side, or would carry both labels. The open arc
+$\gamma((t_*,t'))$ misses $G$. This proves (i), apart from the inclusion
+$X\setminus\{z^\pm\}\subseteq Q$, which follows from Lemma~\ref{lem:shallow}. Property (iii) follows
+from Lemma~\ref{lem:labels}, and (iv) from the construction. For (ii) when $m=1$, note how $X$ starts
+at $z^-$. It starts along the edge $\kappa(x)\rho(x)$ for an $\mathsf L$-labelled $x$; or along an edge
+$e$ with $\ell(e,z^-)=\mathsf L$; or along $\gamma$ at $t=0$. In each case it starts on the left of $Y$
+(Lemma~\ref{lem:sides}(b)). The argument at $z^+$ is the same.
+\end{proof}
+
+\begin{lemma}\label{lem:separate}
+Let $z^\pm$ and $X$ be as in Lemma~\ref{lem:crosscut}. Let $J$ be the simple closed curve formed by
+$X$ and the path of $Y$ from $z^-$ to $z^+$ (when $z^-=z^+$, $J=X$), and let $D$ be the bounded
+component of $\R^2\setminus J$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $y$ be a vertex of $Y$ that is not a ray vertex, and let $e=\{y,w\}$ be an edge whose
+interior lies in $Q$, where $w$ is a vertex in $Q$ and $w\notin V(X)$. Then $w\in D$.
+\item If $f$ is an edge with both end points in $Q$ and not in $V(X)$, then $f\cap J=\emptyset$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+First we check that an edge $e=\{x,w\}$ is disjoint from $X$ when $w\in Q\setminus V(X)$ and
+$x\notin V(X)\cup\{z^\pm\}$. The vertices on $X$ are those of $V(X)\cup\{z^\pm\}$, so neither end
+point of $e$ lies on $X$, and a vertex of $X$ is not an interior point of $e$. If $e$ shared an
+interior point with an edge piece of $X$, then $e$ would be that edge. By
+Lemma~\ref{lem:crosscut}(iv) it would then have an end point in $V(X)\cup\{z^\pm\}$, which is false.
+Finally, the part of $X$ that is not on $G$ lies in a face of $G$. Moreover, an edge whose end points
+are not in $Y$ misses $Y$. Together these give (b).
+
+For (a), the edge $e$ meets $J$ at most in $y$: the vertex $y$ is not a ray vertex, so
+$y\notin V(X)\cup\{z^\pm\}$, and the interior of $e$ misses $Y$. Also $|y|\le N_0<N$.
+
+\emph{Case $m\ge2$.} Let $h$ be as in the proof of Lemma~\ref{lem:crosscut}, so that $h(\lambda_Q)$
+is the real axis and $h(H_Q)$ is the upper half plane, and let $I$ be the path of $\lambda_Q$ from
+$z^-$ to $z^+$. Along $\lambda_Q$ the levels decrease strictly from $\tau^-$ to the vertex of
+minimal level and then increase strictly. Since $|z^\pm|\ge N$, every vertex of $\lambda_Q$ of level
+less than $N$ is an interior point of $I$. Let $p$ be an interior point of $I$, and let $B$ be a
+small round disc about $h(p)$ that misses the compact set $h(X)$. Then $B\setminus h(J)$ consists of
+the open upper and lower half discs. The lower half plane misses $h(J)\subseteq\{x_2\ge0\}$ and is
+unbounded, so it lies in the unbounded component. By (F3), $h(p)$ is in the closure of $h(D)$, so the
+upper half disc lies in $h(D)$. Thus:
+\[
+(*)\qquad\text{points of }H_Q\text{ near an interior point of }I\text{ lie in }D.
+\]
+If $y\in\lambda_Q$, then $y$ is an interior point of $I$ and the points of $e$ near $y$ lie in
+$H_Q$, hence in $D$ by $(*)$. If $y\in F_Q$, let $F$ be the component of $F_Q$ that contains $y$.
+It is connected, lies in $H_Q$, and misses $J$, because $X\subseteq Q\cup\{z^\pm\}$ and
+$I\subseteq\lambda_Q$. Since $Y$ is connected, $F$ contains an open edge of $Z$ ending at a vertex
+$q$ of $\lambda_Q$. Then $|q|\le N_0$, so $q$ is an interior point of $I$, and the points of $F$
+near $q$ lie in $D$ by $(*)$. Hence $F\subseteq D$ and $y\in D$. In
+both cases $e\setminus\{y\}$ is connected, misses $J$ and has points in $D$, so $w\in D$.
+
+\emph{Case $m=1$.} Let $h$ be as in Lemma~\ref{lem:sides}(b) for $P=Y$, so $h(o)=0$. Traverse
+$h(J)$ by going from $h(z^+)$ to $h(z^-)$ along the positive real axis, which contributes nothing to
+the argument, and then along $h(X)$ from $h(z^-)$ to $h(z^+)$. Since $X\setminus\{z^\pm\}$ misses $Y$,
+the curve $h(X)$ minus its end points lies in $\R^2\setminus[0,\infty)$, where the argument has a
+continuous branch with values in $(0,2\pi)$. By Lemma~\ref{lem:crosscut}(ii) this branch tends to $0$
+at the start of $h(X)$ and to $2\pi$ at its end. So the winding number of $h(J)$ about $0$ is $\pm1$,
+and by (F3), $0\in h(D)$. Let $z$ be the one of $z^\pm$ of smaller level. The path of $Y$ from $o$
+up to, but excluding, $z$ is connected, misses $J$ and contains $o\in D$, so it lies in $D$, and it
+contains $y$. As $e\setminus\{y\}$ misses $J$, we get $w\in D$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+We know $\br(T)\le\br(G)$. Let $\lambda>\br(T)$, so $\lambda>1$, and let $\varepsilon>0$. Since
+$\inf_\Pi\sum_{e\in\Pi}\lambda^{-|e|}=0$ over cutsets of $T$, there is a cutset $\Pi$ of $T$, which we
+may take as in Section~3, with $\sum_{e\in\Pi}\lambda^{-|e|}<\varepsilon$. Let $W$, $Y$, $Z$, $N_0$
+and $m\le 2|W|$ be as there, and choose $N>N_0$ with
+\[
+\frac{4c|W|\lambda^{1-N}}{\lambda-1}<\varepsilon .
+\]
+For every face $Q$ of $Y$ that is not a sector, Lemma~\ref{lem:crosscut} gives a set $X_Q$ with
+vertex set $V(X_Q)$. Let $W^*$ be the union of the set of ray vertices and of all the sets
+$V(X_Q)$, and let $\Pi^*$ be the set of edges with an end point in $W^*$.
+
+\emph{$\Pi^*$ is a cutset of $G$.} Let $(o=x_0,x_1,\dots)$ be an infinite simple path in $G$ that
+avoids $\Pi^*$. Then it contains no vertex of $W^*$, since $o\notin W^*$. In particular it meets
+$Y$ only in vertices that are not ray vertices, of which there are finitely many. Let $x_k$ be the
+last vertex of the path in $Y$. For $j>k$ the edges $x_jx_{j+1}$ have no end point in $Y$, so they
+miss $Y$, and $x_{k+1},x_{k+2},\dots$ lie in one face $Q$ of $Y$. The edge $x_kx_{k+1}$ is not an edge
+of $Y$, so its interior lies in $Q$, and $x_k\in\partial Q$. As $x_k$ is not a ray vertex, $Q$ is not
+a sector (Lemma~\ref{lem:faces}(d)). By Lemma~\ref{lem:separate}(a) applied to $X_Q$, $x_{k+1}\in D$.
+By Lemma~\ref{lem:separate}(b), consecutive vertices $x_j,x_{j+1}$ with $j>k$ lie in the same
+component of $\R^2\setminus J$. So all $x_j$ with $j>k$ lie in the bounded set $D$, which contains
+only finitely many vertices. This contradicts the fact that the path is simple and infinite.
+
+\emph{The cost of $\Pi^*$.} An edge at a vertex $w$ satisfies $|e|\ge|w|-1$, and each vertex has at
+most $c$ edges, so
+\[
+\sum_{e\in\Pi^*}\lambda^{-|e|}\le c\sum_{w\in W^*}\lambda^{1-|w|}.
+\]
+For $v\in W$ the rays $l_v,r_v$ have one vertex on each level $n\ge|v|$, and if $e\in\Pi$ has outer
+end point $v$ then $|e|=|v|-1$. The faces that are not sectors number at most $m\le2|W|$, and each
+$V(X_Q)$ has at most two vertices on each level $n\ge N+1$ and none below. Hence
+\begin{align*}
+\sum_{e\in\Pi^*}\lambda^{-|e|}
+&\le 2c\sum_{v\in W}\sum_{n\ge|v|}\lambda^{1-n}+2|W|\cdot2c\sum_{n\ge N+1}\lambda^{1-n}\\
+&=\frac{2c\lambda}{\lambda-1}\sum_{e\in\Pi}\lambda^{-|e|}+\frac{4c|W|\lambda^{1-N}}{\lambda-1}\\
+&<\Big(\frac{2c\lambda}{\lambda-1}+1\Big)\varepsilon .
+\end{align*}
+As $\varepsilon$ is arbitrary, $\inf_{\Pi^*}\sum_{e\in\Pi^*}\lambda^{-|e|}=0$ over cutsets of $G$,
+and the same holds for every $\lambda'\ge\lambda$. So $\br(G)\le\lambda$. Letting $\lambda$ decrease
+to $\br(T)$ gives $\br(G)\le\br(T)$. \qed
+
+\begin{remark}
+The cut $\Pi^*$ consists of Lyons's cut together with the cuts across the faces. When $T$ has no
+leaves, every vertex of $G$ that is not a ray vertex and lies beyond $\Pi$ lies in a sector, so no
+face other than a sector is entered by a path avoiding the rays. In that case the cuts across the
+faces are not needed, and the argument reduces to the one in \cite{L96}.
+\end{remark}
+
+\section{A numerical illustration}\label{sec:num}
+
+Figure~\ref{fig:band} compares $G$ with three of its geodesic spanning trees on a planar graph in
+which a geodesic spanning tree chosen at random has many leaves. The levels of the graph are paths. Level $1$
+has two vertices joined to $o$, and level $n+1$ is built from level $n=(0,1,\dots,M-1)$ as follows:
+for each $i$ in turn, a vertex adjacent to $i-1$ and $i$ (to $0$ alone when $i=0$), followed, when
+$i$ is even, by a vertex adjacent to $i$ alone; then a last vertex adjacent to $M-1$. Consecutive
+vertices of a level are adjacent. Drawn with level $n$ on the line $\{y=n\}$ this is a plane graph
+of maximum degree $7$ with finitely many vertices in each bounded region, and $|x|=n$ for $x$ on
+level $n$. The level sizes are $1,2,4,7,12,19,30,46,\dots$; their ratio tends to $3/2$, so
+$\br(G)\le3/2$ by the argument with the level cutsets $\Pi_n$ in the remark in Section~1. A geodesic spanning
+tree is fixed by the choice, at each vertex with two neighbours one level down, of one of them as
+parent.
+
+For a finite depth $n$ we compute $\min_\Pi\sum_{e\in\Pi}\lambda^{-|e|}$ over cutsets $\Pi$ made of
+edges inside the ball of radius $n$ that separate $o$ from level $n$; this decreases to the infimum
+over all cutsets as $n\to\infty$. For $G$ it is a minimum cut, computed by a maximum flow. For a tree
+it is given by the recursion $f(x)=\min\{\lambda^{-|e_x|},\sum_{y}f(y)\}$ over the children $y$ of
+$x$, where $e_x$ is the edge from $x$ to its parent, $f(x)=\lambda^{-|e_x|}$ on level $n$ and
+$f(x)=0$ at a leaf below level $n$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figs/fig5_band_cuts.pdf}
+\caption{Truncated cut values for the graph $G$ of Section~\ref{sec:num} and three geodesic spanning trees:
+every vertex with two lower neighbours takes the right one as parent (no leaves); it takes one at
+random (481 leaves among the 3657 vertices of levels $1$ to $15$); it takes the one in an even
+position (1816 leaves, every vertex in an odd position except at the ends of a level). (a) Cutsets
+inside the ball of radius $16$, as a function of $\lambda$. (b) $\lambda=1.8$, as a function of
+the radius $n$. Over the last six radii the values decrease by the factors $0.835$ ($G$), $0.835$,
+$0.838$ and $0.834$ (the trees) per level, against $(3/2)/1.8=0.833$.}
+\label{fig:band}
+\end{figure}
+
+For $\lambda$ above $3/2$ the four curves in Figure~\ref{fig:band}(a) fall off at the same rate, and
+in Figure~\ref{fig:band}(b) they decay at a common rate close to $(3/2)/\lambda$, the rate of the
+level cutsets of $G$. The trees with many leaves have smaller cut values than the tree without
+leaves, but the same exponential rate, which is what Theorem~\ref{thm:main} asserts for the
+branching numbers. Here $G$ has a geodesic spanning tree without leaves, so \cite[Theorem~4.1]{L96}
+applies to $G$; the equality $\br(T)=\br(G)$ for the two trees with leaves is not covered by
+\cite[Lemma~4.2]{L96}, which assumes that $T$ has no leaves.
+
+\section*{Acknowledgments}
+
+The author thanks Russell Lyons for the question answered here, for pointing to its place in
+\cite[Theorem~13.31]{LP}, and for helpful discussions. The argument and its checks were produced by
+multiple AI agents connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the
+Brain Framework~\cite{BrainFrameworkRepo}: Anthropic Claude agents wrote the proof and the paper, and
+the shared store of results they draw on was built by Claude and OpenAI Codex agents.
+
+\section*{Declaration on the use of AI}
+
+The paper comes out of Math Brain, an ongoing project on the use of AI systems for research
+mathematics. Claude Opus~5.5 agents (Anthropic), working in Claude Code and sharing the
+project's memory, proposed and wrote the proof, tested the cut construction by script, proved
+Lemma~\ref{lem:reembed} and wrote the paper. An agent in Google Antigravity drew the figures.
+A separate AI agent read the proofs as a referee, and a Gemini agent (Google) read
+Lemma~\ref{lem:reembed} as a second referee. These checks are not peer review. The author directed the work and is responsible for
+the content of the paper.
+
+\section*{Code and data availability}
+
+The proofs use no code or data. The figures were made with short Python scripts (NetworkX and
+Matplotlib), which are in the repository
+\url{https://github.com/yspennstate/geodesic-spanning-trees-planar-graphs}. Figures~\ref{fig:leak}, \ref{fig:crosscut} and \ref{fig:band} report what the scripts
+computed, and the proofs do not depend on them.
+
+\section*{Funding}
+
+Supported by ERC 101041711, Simons, Heights Labs, Convex Nexus Capital, ISF 2258/19,
+ISF 4101/25, and by Axia through the BRAG Research Partnership. Computational resources were provided
+in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at
+Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Table of symbols}
+
+{\renewcommand{\arraystretch}{0.92}\small
+\begin{tabular}{p{0.2\textwidth}p{0.72\textwidth}}
+$G=(V,E)$, $o$ & the graph and its distinguished vertex\\
+$\varphi$, $\psi$ & the given embedding; the locally finite embedding of Lemma~\ref{lem:reembed}\\
+$U_k$, $V_k$, $G_k$ & ball of radius $k$; it together with the finite components of $G-U_k$; $G[V_k]$\\
+$\partial_k$, $E_k$, $\sigma_k$ & edges leaving $V_k$; $E(G_{k+1})\setminus E(G_k)$; the cyclic order of $\partial_k$\\
+$\Omega_k$, $\Gamma_k$, $\Delta$ & unbounded face of $\varphi(G_k)$; the finite plane graph of stage $k$; a disc around $\varphi(G_k)$\\
+$|x|$, $|e|$ & distance from $o$ to the vertex $x$; $\min\{|x|,|y|\}$ for $e=\{x,y\}$\\
+$c$ & maximum degree of $G$\\
+$\br(G)$ & branching number\\
+$\mathrm{RW}_\lambda$, $\lambda_c(G)$ & homesick random walk; its critical parameter\\
+$T$, $p(x)$, $T^x$ & geodesic spanning tree; parent of $x$; descendants of $x$\\
+$[x,y]$ & path of $T$ from an ancestor $x$ to $y$\\
+$\Pi$, $W$ & finite cutset of $T$; its outer end points\\
+$l_v$, $r_v$, $b_v$ & leftmost and rightmost rays of $T^v$; their last common vertex\\
+$\lambda_v$ & line formed by the two tails of a two-ended $v$\\
+$Y$, $Z$ & union of $[o,v]$, $l_v$, $r_v$ over $v\in W$; union of $[o,b_v]$\\
+$m$, $N_0$ & number of tails; maximal level of a vertex of $Z$\\
+$Q$, $\lambda_Q$, $H_Q$, $F_Q$ & face of $Y$; its framing line; the side of $\lambda_Q$
+containing $Q$; $H_Q\cap Y$\\
+$\tau^-$, $\tau^+$ & the two tails in $\lambda_Q$\\
+$\rho(u)$, $\kappa(u)$ & first vertex of $Y$ on the path of $T$ from $u$ to $o$; the vertex before it\\
+$N$ & level beyond which the cuts across faces are taken\\
+$\mathsf L$, $\mathsf R$, $\ell(e,x)$ & labels of deep vertices and of edge ends\\
+$\alpha(u)$ & path of $T$ from $u$ to $\rho(u)$\\
+$X$, $z^\pm$, $V(X)$ & cut across a face, its end points on $Y$, its other vertices\\
+$J$, $D$ & closed curve formed by $X$ and a path of $Y$; its bounded complementary component\\
+$h$ & homeomorphism straightening a line or a one-way infinite path (Lemma~\ref{lem:sides})\\
+$W^*$, $\Pi^*$ & vertices removed in $G$; the resulting cutset of $G$\\
+\end{tabular}}
+
+\begin{thebibliography}{99}
+\bibitem{KSS} R.~Koteck\'y, A.~D.~Sokal and J.~M.~Swart, Entropy-driven phase transition in
+low-temperature antiferromagnetic Potts models, \emph{Comm.\ Math.\ Phys.} \textbf{330} (2014), 1339--1394, \href{https://arxiv.org/abs/1205.4472}{arXiv:1205.4472}.
+
+\bibitem{L90} R.~Lyons, Random walks and percolation on trees, \emph{Ann.\ Probab.} \textbf{18}
+(1990), 931--958.
+\bibitem{L95} R.~Lyons, Random walks and the growth of groups, \emph{C.\ R.\ Acad.\ Sci.\ Paris S\'er.\ I
+Math.} \textbf{320} (1995), 1361--1366.
+\bibitem{L96} R.~Lyons, Diffusions and random shadows in negatively-curved manifolds, \emph{J.\
+Funct.\ Anal.} \textbf{138} (1996), 426--448.
+\bibitem{LP} R.~Lyons and Y.~Peres, \emph{Probability on Trees and Networks}, Cambridge University
+Press, 2016.
+\bibitem{LX} Y.~Liu and K.~Xiang, Phase transition of disordered random networks on quasi-transitive
+graphs, preprint, \href{https://arxiv.org/abs/2010.01530}{arXiv:2010.01530}, 2020.
+\bibitem{MM} J.~P.~MacManus, Accessibility, planar graphs, and quasi-isometries, preprint,
+\href{https://arxiv.org/abs/2310.15242}{arXiv:2310.15242}, 2023.
+\bibitem{Mo} E.~E.~Moise, \emph{Geometric Topology in Dimensions 2 and 3}, Springer, 1977.
+\bibitem{MT} B.~Mohar and C.~Thomassen, \emph{Graphs on Surfaces}, Johns Hopkins University Press,
+2001.
+\bibitem{Sh} Y.~Shmalo, Every geodesic spanning tree of a Cayley graph has branching number equal to
+the growth rate, preprint, 2026, \href{https://doi.org/10.5281/zenodo.24062423}{doi:10.5281/zenodo.24062423}.
+\bibitem{Th} C.~Thomassen, Planarity and duality of finite and infinite graphs, \emph{J.\ Combin.\
+Theory Ser.\ B} \textbf{29} (1980), 244--271.
+\bibitem{NW} C.~St.~J.~A.~Nash-Williams, Random walk and electric currents in networks,
+\emph{Proc.\ Cambridge Philos.\ Soc.} \textbf{55} (1959), 181--194.
+\bibitem{MathBrainRepo} Y.~Shmalo, Math Brain public repository,
+\url{https://github.com/yspennstate/math-brain-public} (2026).
+
+\bibitem{MathBrainPaper} Y.~Shmalo, Math Brain: persistent shared memory and verification for
+mathematical research,
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24} (2026).
+
+\bibitem{BrainFrameworkRepo} Y.~Shmalo, Brain Framework public repository,
+\url{https://github.com/yspennstate/brain-framework-public} (2026).
+
+\end{thebibliography}
+
+\end{document}
