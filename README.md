@@ -6,3 +6,5 @@ Let G be an infinite connected planar graph of bounded degree that can be drawn 
 
 - `paper.tex`, `geodesic_spanning_trees_planar_graphs.pdf`: the paper.
 - `figs/`: the figures and the Python scripts that drew them (`make_figs.py`, using `cutlib.py`; `find_instance.py` picks the box instances). The proofs do not depend on the scripts.
+
+Zenodo: https://doi.org/10.5281/zenodo.24884527
